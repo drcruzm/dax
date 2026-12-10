@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad de aprendizaje — Proyectos de DAX</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+.comprobacion{background:var(--amarillo);border:1px solid #e3c86b;border-radius:6px;padding:8px 12px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">Diplomado — Análisis de datos con Power BI y DAX - Dr. Victor Cruz</div>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/proyecto-a">Proyecto A</a>
+    <a href="/proyecto-b">Proyecto B</a>
+    <a href="/proyecto-c">Proyecto C</a>
+    <a href="/guia">Guía rápida DAX</a>
+  </nav>
+</header>
+<main>
+  <h1>Actividad de aprendizaje: practica los DAX de los Proyectos</h1>
+  <p>Esta actividad usa la base <strong>Financial_Data.xlsx</strong> (la del reporte de clase) para practicar,
+  paso a paso, los mismos patrones que piden los <strong>Proyectos A, B y C</strong>. Resuelve cada
+  ejercicio en tu archivo de Power BI y comprueba tu resultado con
+  el <strong>valor de comprobación</strong> de cada tarjeta.</p>
+
+  <h2>El modelo de datos de esta actividad</h2>
+  <p>Trabaja con un modelo sencillo de dos tablas:</p>
+  <table>
+    <tr><th>Tabla</th><th>Contenido</th></tr>
+    <tr><td><strong>Financial</strong></td><td>La hoja del archivo Financial_Data.xlsx, con sus columnas en inglés: <em>Segment, Country, Product, Units Sold, Sale Price, Gross Sales, Discounts, Sales, COGS, Profit, Date</em>.</td></tr>
+    <tr><td><strong>Calendario</strong></td><td>Tabla de fechas con la columna <em>Date</em> relacionada con <em>Financial[Date]</em>, marcada como tabla de fechas, con columnas de apoyo <em>Año</em>, <em>Mes</em> y <em>AñoMes</em>.</td></tr>
+  </table>
+  <p>
+    <a class="btn" href="/Financial_Data.xlsx" download>Descargar Financial_Data.xlsx</a>
+  </p>
+
+  <h2>Bloque 1 · Medidas base</h2>
+
+  <section class="pregunta">
+    <h3>Ejercicio 1 · Ventas Totales</h3>
+    <p>Crea la medida «Ventas Totales» que sume el monto vendido.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> $118,726,350.26.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 2 · Utilidad Total</h3>
+    <p>Crea la medida «Utilidad Total».</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> $16,893,702.26.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 3 · Unidades Vendidas</h3>
+    <p>Crea la medida «Unidades Vendidas».</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> 1,125,806.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 4 · Margen %</h3>
+    <p>Crea la medida «Margen %» a partir de las dos medidas anteriores.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta con formato de porcentaje.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> 14.23%.</p>
+  </section>
+
+  <h2>Bloque 2 · CALCULATE y contexto de filtro</h2>
+
+  <section class="pregunta">
+    <h3>Ejercicio 5 · Ventas Government</h3>
+    <p>Crea «Ventas Government», el total vendido solo en el segmento Government, sin importar el segmentador.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> $52,504,260.67.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 6 · % Participación Segmento</h3>
+    <p>Crea «% Participación Segmento», el porcentaje que cada segmento representa del total general (es el mismo patrón de la pregunta 7 del Proyecto A).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla o barras por Segment.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> Government = 44.22%.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 7 · Ventas Sin Filtro de País</h3>
+    <p>Crea «Ventas Sin Filtro de País», que ignore el filtro de Country pero respete los demás filtros.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta junto a un segmentador de Country (su valor no cambia al filtrar).</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> sin otros filtros, $118,726,350.26.</p>
+  </section>
+
+  <h2>Bloque 3 · Funciones iterativas</h2>
+
+  <section class="pregunta">
+    <h3>Ejercicio 8 · Ventas Brutas SUMX</h3>
+    <p>Crea «Ventas Brutas SUMX» que recorra la tabla fila por fila multiplicando unidades por precio de venta.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> $127,931,598.50, igual a la suma de la columna Gross Sales.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 9 · Precio Promedio Ponderado</h3>
+    <p>Crea «Precio Promedio Ponderado», el precio promedio real por unidad vendida (es el patrón de la pregunta 6 del Proyecto C).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tarjeta.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> $105.46.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 10 · Promedio Mensual de Ventas</h3>
+    <p>Crea «Promedio Mensual de Ventas», el promedio de las ventas de los meses del contexto (es el patrón de la pregunta 5 del Proyecto B).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por año.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> en el total general, $7,420,396.89.</p>
+  </section>
+
+  <h2>Bloque 4 · Inteligencia de tiempo (las medidas del reporte de clase)</h2>
+
+  <section class="pregunta">
+    <h3>Ejercicio 11 · Ventas YTD</h3>
+    <p>Crea «Ventas YTD», el acumulado del año hasta cada mes.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes con Ventas Totales.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> diciembre de 2014 = $92,311,094.75.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 12 · Ventas Año Anterior</h3>
+    <p>Crea «Ventas Año Anterior», las ventas del mismo periodo del año anterior.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes junto a Ventas Totales.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> septiembre de 2014 = $4,484,000.03.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 13 · % Crecimiento YoY</h3>
+    <p>Crea «% Crecimiento YoY», la variación porcentual contra el año anterior.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes con formato de porcentaje.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> septiembre de 2014 = 42.70%.</p>
+    <p class="visual"><strong>Nota:</strong> la base solo trae datos desde septiembre de 2013, por eso el año anterior existe a partir de septiembre de 2014 y el renglón de total general no se interpreta.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 14 · Ventas Mes Anterior</h3>
+    <p>Crea «Ventas Mes Anterior», las ventas del mes inmediato anterior.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> octubre de 2013 = $4,484,000.03.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 15 · Ventas 3M</h3>
+    <p>Crea «Ventas 3M», la suma móvil de los últimos 3 meses (con ventana de 6 meses es la pregunta 4 del Proyecto B).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Gráfico de líneas por AñoMes.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> diciembre de 2014 = $29,758,822.02.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 16 · Promedios móviles 3M y 6M</h3>
+    <p>Crea «Promedio 3M» y «Ventas 6M» con su «Promedio 6M», tal como están en el reporte de clase (el promedio móvil del Proyecto A usa AVERAGEX sobre los meses del periodo; aquí el reporte divide la ventana entre el número fijo de meses).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Gráfico de líneas por AñoMes.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> diciembre de 2014, Promedio 3M = $9,919,607.34 y Promedio 6M = $8,354,176.98.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 17 · Ventas Trimestre Anterior</h3>
+    <p>Crea «Ventas Trimestre Anterior», la ventana de 3 meses desplazada un trimestre atrás.</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> enero de 2014 = $21,931,255.48.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 18 · % Crecimiento vs Trimestre Anterior</h3>
+    <p>Crea «% Crecimiento vs Trimestre Anterior».</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes con formato de porcentaje.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> enero de 2014 = -69.87%.</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 19 · Ventas Acumuladas Trimestre</h3>
+    <p>Crea «Ventas Acumuladas Trimestre», el acumulado dentro de cada trimestre calendario (es la pregunta 4 del Proyecto A).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por AñoMes.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> diciembre de 2014 = $29,758,822.02 (octubre + noviembre + diciembre de 2014).</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 20 · Acumulado Histórico</h3>
+    <p>Crea «Acumulado Histórico», que acumule desde el primer mes de los datos sin reiniciarse por año (es la pregunta 2 del Proyecto C).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Gráfico de líneas por AñoMes.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> diciembre de 2014 = $118,726,350.26.</p>
+  </section>
+
+  <h2>Bloque 5 · SWITCH y RANKX</h2>
+
+  <section class="pregunta">
+    <h3>Ejercicio 21 · Nivel de Margen</h3>
+    <p>Crea «Nivel de Margen», que clasifique con SWITCH: «Alto» si el Margen % es mayor o igual a 20%, «Medio» si es mayor o igual a 10% y «Bajo» en caso contrario (es la pregunta 6 del Proyecto B).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por Segment con Margen % y Nivel de Margen.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> en el total general el Margen % es 14.23%, nivel «Medio».</p>
+  </section>
+
+  <section class="pregunta">
+    <h3>Ejercicio 22 · Ranking de Productos</h3>
+    <p>Crea «Ranking de Productos», la posición de cada producto según sus ventas (es el patrón de la pregunta 3 del Proyecto B).</p>
+    <p class="visual"><strong>Visual sugerido:</strong> Tabla por Product ordenada por Ventas Totales.</p>
+    <p class="comprobacion"><strong>Resultado para comprobar:</strong> el número 1 es Paseo, con $33,011,143.95.</p>
+  </section>
+
+  <div class="aviso">
+    <h3 style="margin-top:0">¿Ya dominas estos patrones?</h3>
+    <p>Si tus resultados coinciden con los valores de comprobación, ya tienes las herramientas para
+    desarrollar los proyectos del módulo. Elige tu proyecto y a trabajar:</p>
+    <p>
+      <a class="btn" href="/proyecto-a">Proyecto A</a>
+      <a class="btn" href="/proyecto-b">Proyecto B</a>
+      <a class="btn" href="/proyecto-c">Proyecto C</a>
+    </p>
+    <p>Y si necesitas repasar alguna función, consulta la <a href="/guia">guía rápida de funciones DAX</a>.</p>
+  </div>
+</main>
+<footer>Proyectos de DAX — Diplomado de Power BI · Base Retail Analysis</footer>
+</body>
+</html>
