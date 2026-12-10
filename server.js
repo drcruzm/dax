@@ -254,6 +254,10 @@ app.get('/guia', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'guia.html'));
 });
 
+app.get('/aprendizaje', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'aprendizaje.html'));
+});
+
 function paginaProyecto(clave) {
   const p = PROYECTOS[clave];
   let preguntasHTML = '';
