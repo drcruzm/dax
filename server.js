@@ -32,7 +32,7 @@ function headerHTML(titulo) {
     '<title>' + esc(titulo) + '</title><link rel="stylesheet" href="/style.css"></head><body>' +
     '<header><div class="marca">Diplomado — Análisis de datos con Power BI y DAX</div>' +
     '<nav><a href="/">Inicio</a><a href="/proyecto-a">Proyecto A</a><a href="/proyecto-b">Proyecto B</a>' +
-    '<a href="/proyecto-c">Proyecto C</a><a href="/guia">Guía rápida DAX</a><a href="/envios">Envíos</a></nav></header>';
+    '<a href="/proyecto-c">Proyecto C</a><a href="/guia">Guía rápida DAX</a></nav></header>';
 }
 const FOOTER = '<footer>Proyectos de DAX — Diplomado de Power BI · Base Retail Analysis</footer></body></html>';
 
@@ -112,9 +112,9 @@ function paginaProyecto(clave) {
     '<input type="text" id="nombre" name="nombre" required placeholder="Ej. María Fernanda López García">' +
     preguntasHTML +
     '<section class="pregunta"><h3>Archivo final del proyecto</h3>' +
-    '<p>Sube tu archivo con las medidas (tu .pbix o el archivo de texto/DAX con tus respuestas).</p>' +
-    '<label for="archivoFinal">Archivo final (.pbix, .dax, .txt, .zip…):</label>' +
-    '<input type="file" id="archivoFinal" name="archivoFinal">' +
+    '<p>Sube tu archivo de Power BI con las medidas.</p>' +
+    '<label for="archivoFinal">Archivo final (*.pbix):</label>' +
+    '<input type="file" id="archivoFinal" name="archivoFinal" accept=".pbix">' +
     '<p><button type="submit" class="btn btn-enviar">Enviar proyecto</button></p>' +
     '</section></form></main>' + FOOTER;
 }
@@ -187,12 +187,28 @@ app.post('/enviar', upload.any(), (req, res) => {
     '<p><a href="/">Volver al inicio</a></p></main>' + FOOTER);
 });
 
-// ---------- Lista de envíos (para el profesor) ----------
-app.get('/envios', (req, res) => {
+// ---------- Lista de envíos (SOLO el profesor, con contraseña) ----------
+// La contraseña se define en la variable de entorno CLAVE_PROFESOR (en Railway: Variables).
+// Si no está definida, /envios y las descargas no existen para nadie.
+function soloProfesor(req, res, next) {
+  const clave = process.env.CLAVE_PROFESOR;
+  if (!clave) return res.status(404).send('Página no encontrada.');
+  const auth = req.headers.authorization || '';
+  if (auth.startsWith('Basic ')) {
+    const decoded = Buffer.from(auth.slice(6), 'base64').toString('utf8');
+    const pass = decoded.slice(decoded.indexOf(':') + 1);
+    if (pass === clave) return next();
+  }
+  res.set('WWW-Authenticate', 'Basic realm="Envios"');
+  return res.status(401).send('Acceso solo para el profesor.');
+}
+
+app.get('/envios', soloProfesor, (req, res) => {
   let carpetas = [];
   try {
     carpetas = fs.readdirSync(DATA_DIR, { withFileTypes: true })
-      .filter(d => d.isDirectory()).map(d => d.name).sort().reverse();
+      .filter(d => d.isDirectory() && fs.existsSync(path.join(DATA_DIR, d.name, 'respuestas.json')))
+      .map(d => d.name).sort().reverse();
   } catch (e) { carpetas = []; }
 
   let filas = '';
@@ -218,7 +234,7 @@ app.get('/envios', (req, res) => {
     '</main>' + FOOTER);
 });
 
-app.get('/descargar/:carpeta/:archivo', (req, res) => {
+app.get('/descargar/:carpeta/:archivo', soloProfesor, (req, res) => {
   const carpeta = path.basename(req.params.carpeta);
   const archivo = path.basename(req.params.archivo);
   const ruta = path.join(DATA_DIR, carpeta, archivo);

@@ -42,10 +42,17 @@ y el archivo final.
 
    ```
    DATA_DIR=/app/data
+   CLAVE_PROFESOR=<la contraseña que tú elijas>
    ```
 
    Así las entregas se guardan en el Volume y **sobreviven a los redeploys** (sin el Volume,
    los archivos se perderían en cada despliegue porque el disco del contenedor es efímero).
+
+   La página **`/envios`** (donde el profesor ve y descarga las entregas) está protegida con
+   `CLAVE_PROFESOR`: al entrar, el navegador pide usuario (escribe cualquiera, por ejemplo
+   `profesor`) y esa contraseña. Los alumnos no ven el enlace en ninguna página y sin la
+   contraseña no pueden ver ni descargar ningún archivo. Si `CLAVE_PROFESOR` no está definida,
+   `/envios` no existe para nadie.
 4. Railway asigna el puerto automáticamente con la variable `PORT`; la app ya la respeta.
 
 ## Estructura
