@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyectos de DAX — Retail Analysis</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="marca">Diplomado — Análisis de datos con Power BI y DAX</div>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/proyecto-a">Proyecto A</a>
+    <a href="/proyecto-b">Proyecto B</a>
+    <a href="/proyecto-c">Proyecto C</a>
+    <a href="/guia">Guía rápida DAX</a>
+    <a href="/envios">Envíos</a>
+  </nav>
+</header>
+<main>
+  <h1>Proyectos de DAX — Base Retail Analysis</h1>
+  <p>En esta página encontrarás los tres proyectos del módulo. Cada proyecto se trabaja sobre la
+  <strong>misma base de datos</strong> (Retail Analysis) y tiene <strong>8 preguntas diferentes</strong>,
+  de nivel medio, centradas en cálculos de <strong>inteligencia de tiempo</strong> con DAX.
+  Puedes apoyarte en la <a href="/guia">guía rápida de funciones DAX</a> en todo momento.</p>
+
+  <h2>La base de datos: Retail Analysis</h2>
+  <p>Es un modelo en estrella de ventas de retail (Australia) con datos mensuales de
+  <strong>enero de 2016 a agosto de 2017</strong> (20 meses):</p>
+  <table>
+    <tr><th>Tabla</th><th>Contenido</th></tr>
+    <tr><td><strong>Fact Table</strong></td><td>76,466 filas de ventas. Columnas: <em>Date, Chain, Postcode, Category, Total Units, Sale Price, Cost Price</em>. Cadenas: <strong>Bellings</strong> y <strong>Ready Wear</strong>. 10 categorías: Accessories, Groceries, Home, Hosiery, Intimate, Juniors, Kids, Mens, Shoes y Womens.</td></tr>
+    <tr><td><strong>Dim Category</strong></td><td>Category, Buyer.</td></tr>
+    <tr><td><strong>Dim Store</strong></td><td>Suburb, Postcode, Manager.</td></tr>
+    <tr><td><strong>Dim State</strong></td><td>State, Suburb, Postcode.</td></tr>
+    <tr><td><strong>Dim Calendar</strong></td><td>Una fila por mes: Date, Financial Year (por ejemplo "2015/16"), FY Qtr y FY Month. <strong>El año fiscal empieza en julio</strong> y termina el 30 de junio.</td></tr>
+  </table>
+
+  <div class="aviso">
+    <strong>Importante — hoja «Aug Data»:</strong> el archivo trae una hoja llamada <em>Aug Data</em>
+    (4,496 filas) que <strong>duplica las filas de agosto de 2017 que ya están en la Fact Table</strong>.
+    <strong>No la anexes (append) a tu modelo</strong>: si lo haces, las ventas de agosto de 2017 se contarán dos veces
+    y todos tus resultados saldrán mal.
+  </div>
+
+  <h2>Instrucciones generales</h2>
+  <ol>
+    <li><strong>Prepara el modelo:</strong> carga las tablas, crea las relaciones con la Fact Table y marca <em>Dim Calendar</em> como tabla de fechas (relación por el campo Date).</li>
+    <li><strong>Crea las medidas base</strong> (abajo) antes de responder cualquier pregunta; todas las preguntas se resuelven a partir de ellas.</li>
+    <li><strong>Responde cada pregunta</strong> en la página de tu proyecto: pega el <strong>código DAX</strong> de tu medida en la caja de diálogo de la pregunta.</li>
+    <li><strong>Adjunta la imagen del visual</strong> que muestra el resultado de tu medida, en el campo de imagen de la misma pregunta.</li>
+    <li><strong>Al final, sube tu archivo</strong> (tu .pbix o el archivo con tus medidas DAX) en el campo final de la página y presiona <strong>«Enviar proyecto»</strong>.</li>
+  </ol>
+
+  <h2>Medidas base (créalas primero, con estos nombres)</h2>
+  <pre>Total Ventas    = SUMX('Fact Table', 'Fact Table'[Total Units] * 'Fact Table'[Sale Price])
+Total Costo     = SUMX('Fact Table', 'Fact Table'[Total Units] * 'Fact Table'[Cost Price])
+Total Unidades  = SUM('Fact Table'[Total Units])
+Utilidad        = [Total Ventas] - [Total Costo]
+Margen %        = DIVIDE([Utilidad], [Total Ventas])</pre>
+
+  <h2>Los proyectos</h2>
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <h3>Proyecto A</h3>
+      <p>Año anterior, variación interanual, acumulados del año y del trimestre, promedio móvil, mes anterior, participación por categoría y filtros con CALCULATE.</p>
+      <a class="btn" href="/proyecto-a">Abrir Proyecto A</a>
+    </div>
+    <div class="tarjeta">
+      <h3>Proyecto B</h3>
+      <p>Año fiscal (FYTD), ranking por año, ventanas de fechas, promedios mensuales, clasificación con SWITCH y margen por cadena.</p>
+      <a class="btn" href="/proyecto-b">Abrir Proyecto B</a>
+    </div>
+    <div class="tarjeta">
+      <h3>Proyecto C</h3>
+      <p>Comparación de acumulados fiscales, totales acumulados históricos, mejor mes del año fiscal, participación por cadena y año, variación de la utilidad y precio promedio ponderado.</p>
+      <a class="btn" href="/proyecto-c">Abrir Proyecto C</a>
+    </div>
+  </div>
+
+  <h2>Guía rápida de funciones DAX</h2>
+  <p>La <a href="/guia">guía rápida</a> reúne 30 funciones DAX con su sintaxis, una descripción breve
+  y un ejemplo aplicado a las tablas de Retail Analysis. Úsala como apoyo durante el proyecto.</p>
+</main>
+<footer>Proyectos de DAX — Diplomado de Power BI · Base Retail Analysis</footer>
+</body>
+</html>

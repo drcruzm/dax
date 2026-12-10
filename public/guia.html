@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía rápida de funciones DAX</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="marca">Diplomado — Análisis de datos con Power BI y DAX</div>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/proyecto-a">Proyecto A</a>
+    <a href="/proyecto-b">Proyecto B</a>
+    <a href="/proyecto-c">Proyecto C</a>
+    <a href="/guia">Guía rápida DAX</a>
+    <a href="/envios">Envíos</a>
+  </nav>
+</header>
+<main>
+  <h1>Guía rápida de funciones DAX</h1>
+  <p>30 funciones de uso frecuente, con su sintaxis, una descripción breve y un ejemplo aplicado a las
+  tablas de <strong>Retail Analysis</strong> (<em>Fact Table</em>, <em>Dim Calendar</em>, <em>Dim Category</em>,
+  <em>Dim Store</em>, <em>Dim State</em>). Usa el buscador o el filtro por categoría para encontrar una función.</p>
+
+  <div class="filtros">
+    <input type="text" id="buscador" placeholder="Buscar función o palabra clave… (ej. acumulado, ranking, filtro)">
+    <select id="filtroCategoria">
+      <option value="">Todas las categorías</option>
+      <option value="Agregación">Agregación</option>
+      <option value="Iteración">Iteración</option>
+      <option value="Filtro y contexto">Filtro y contexto</option>
+      <option value="Inteligencia de tiempo">Inteligencia de tiempo</option>
+      <option value="Lógica y texto">Lógica y texto</option>
+    </select>
+  </div>
+  <p id="contador"></p>
+
+  <div id="lista">
+
+  <!-- Agregación -->
+  <div class="funcion" data-categoria="Agregación" data-texto="sum suma columna total">
+    <h3>SUM<span class="categoria-etiqueta">Agregación</span></h3>
+    <span class="sintaxis">SUM(&lt;columna&gt;)</span>
+    <p>Suma todos los valores de una columna en el contexto de filtro actual.</p>
+    <span class="ejemplo">Total Unidades = SUM('Fact Table'[Total Units])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Agregación" data-texto="average promedio media columna">
+    <h3>AVERAGE<span class="categoria-etiqueta">Agregación</span></h3>
+    <span class="sintaxis">AVERAGE(&lt;columna&gt;)</span>
+    <p>Promedio de los valores de una columna; ignora los valores en blanco.</p>
+    <span class="ejemplo">Precio Venta Promedio = AVERAGE('Fact Table'[Sale Price])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Agregación" data-texto="countrows contar filas tabla">
+    <h3>COUNTROWS<span class="categoria-etiqueta">Agregación</span></h3>
+    <span class="sintaxis">COUNTROWS(&lt;tabla&gt;)</span>
+    <p>Cuenta el número de filas de una tabla (después de aplicar los filtros).</p>
+    <span class="ejemplo">Núm. Registros = COUNTROWS('Fact Table')</span>
+  </div>
+
+  <div class="funcion" data-categoria="Agregación" data-texto="distinctcount distintos únicos conteo valores diferentes">
+    <h3>DISTINCTCOUNT<span class="categoria-etiqueta">Agregación</span></h3>
+    <span class="sintaxis">DISTINCTCOUNT(&lt;columna&gt;)</span>
+    <p>Cuenta cuántos valores distintos hay en una columna.</p>
+    <span class="ejemplo">Núm. Categorías = DISTINCTCOUNT('Fact Table'[Category])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Agregación" data-texto="min mínimo menor valor columna">
+    <h3>MIN<span class="categoria-etiqueta">Agregación</span></h3>
+    <span class="sintaxis">MIN(&lt;columna&gt;)</span>
+    <p>Devuelve el valor más pequeño de una columna.</p>
+    <span class="ejemplo">Precio Mínimo = MIN('Fact Table'[Sale Price])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Agregación" data-texto="max máximo mayor valor columna">
+    <h3>MAX<span class="categoria-etiqueta">Agregación</span></h3>
+    <span class="sintaxis">MAX(&lt;columna&gt;)</span>
+    <p>Devuelve el valor más grande de una columna (también sirve con fechas: la fecha más reciente).</p>
+    <span class="ejemplo">Última Fecha = MAX('Dim Calendar'[Date])</span>
+  </div>
+
+  <!-- Iteración -->
+  <div class="funcion" data-categoria="Iteración" data-texto="sumx iterador fila por fila expresión multiplicación">
+    <h3>SUMX<span class="categoria-etiqueta">Iteración</span></h3>
+    <span class="sintaxis">SUMX(&lt;tabla&gt;, &lt;expresión&gt;)</span>
+    <p>Recorre la tabla fila por fila, evalúa la expresión en cada fila y suma los resultados. Es la forma de multiplicar dos columnas antes de sumar.</p>
+    <span class="ejemplo">Total Ventas = SUMX('Fact Table', 'Fact Table'[Total Units] * 'Fact Table'[Sale Price])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Iteración" data-texto="averagex iterador promedio fila por fila expresión">
+    <h3>AVERAGEX<span class="categoria-etiqueta">Iteración</span></h3>
+    <span class="sintaxis">AVERAGEX(&lt;tabla&gt;, &lt;expresión&gt;)</span>
+    <p>Evalúa una expresión fila por fila y devuelve el promedio de los resultados.</p>
+    <span class="ejemplo">Venta Promedio por Registro = AVERAGEX('Fact Table', 'Fact Table'[Total Units] * 'Fact Table'[Sale Price])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Iteración" data-texto="maxx iterador máximo expresión fila por fila">
+    <h3>MAXX<span class="categoria-etiqueta">Iteración</span></h3>
+    <span class="sintaxis">MAXX(&lt;tabla&gt;, &lt;expresión&gt;)</span>
+    <p>Evalúa una expresión fila por fila y devuelve el valor máximo obtenido.</p>
+    <span class="ejemplo">Mayor Venta de un Registro = MAXX('Fact Table', 'Fact Table'[Total Units] * 'Fact Table'[Sale Price])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Iteración" data-texto="rankx ranking posición orden lugar tabla">
+    <h3>RANKX<span class="categoria-etiqueta">Iteración</span></h3>
+    <span class="sintaxis">RANKX(&lt;tabla&gt;, &lt;expresión&gt; [, &lt;valor&gt;, &lt;orden&gt;, &lt;empates&gt;])</span>
+    <p>Devuelve la posición (1, 2, 3…) de cada elemento de una tabla según el valor de una expresión. Clave para rankings por categoría, tienda o mes.</p>
+    <span class="ejemplo">Ranking Categoría = RANKX(ALL('Fact Table'[Category]), [Total Ventas], , DESC)</span>
+  </div>
+
+  <div class="funcion" data-categoria="Iteración" data-texto="concatenatex texto unir concatenar lista iterador">
+    <h3>CONCATENATEX<span class="categoria-etiqueta">Iteración</span></h3>
+    <span class="sintaxis">CONCATENATEX(&lt;tabla&gt;, &lt;expresión&gt;, &lt;delimitador&gt;)</span>
+    <p>Une en un solo texto los resultados de una expresión evaluada fila por fila, separados por un delimitador.</p>
+    <span class="ejemplo">Categorías = CONCATENATEX(VALUES('Fact Table'[Category]), 'Fact Table'[Category], ", ")</span>
+  </div>
+
+  <!-- Filtro y contexto -->
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="calculate filtros contexto modificar evaluar expresión">
+    <h3>CALCULATE<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">CALCULATE(&lt;expresión&gt;, &lt;filtro1&gt;, &lt;filtro2&gt;, …)</span>
+    <p>La función más importante de DAX: evalúa una expresión modificando el contexto de filtro con los filtros que se le indiquen.</p>
+    <span class="ejemplo">Ventas Bellings = CALCULATE([Total Ventas], 'Fact Table'[Chain] = "Bellings")</span>
+  </div>
+
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="filter tabla filtrar condición filas">
+    <h3>FILTER<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">FILTER(&lt;tabla&gt;, &lt;condición&gt;)</span>
+    <p>Devuelve una tabla con solo las filas que cumplen la condición. Se usa mucho como argumento de CALCULATE o de los iteradores.</p>
+    <span class="ejemplo">Ventas Altas = CALCULATE([Total Ventas], FILTER('Fact Table', 'Fact Table'[Total Units] &gt; 1000))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="all quitar filtros total general participación porcentaje">
+    <h3>ALL<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">ALL(&lt;tabla o columna&gt;)</span>
+    <p>Quita los filtros de una tabla o columna. Sirve para calcular totales generales y porcentajes de participación.</p>
+    <span class="ejemplo">% Participación = DIVIDE([Total Ventas], CALCULATE([Total Ventas], ALL('Fact Table'[Category])))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="allexcept quitar filtros excepto conservar">
+    <h3>ALLEXCEPT<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">ALLEXCEPT(&lt;tabla&gt;, &lt;columna1&gt;, &lt;columna2&gt;, …)</span>
+    <p>Quita todos los filtros de una tabla excepto los de las columnas indicadas. Útil para totales por año o por cadena que respetan ese nivel.</p>
+    <span class="ejemplo">Ventas del Año = CALCULATE([Total Ventas], ALLEXCEPT('Dim Calendar', 'Dim Calendar'[Financial Year]))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="allselected filtros selección usuario segmentador total visible">
+    <h3>ALLSELECTED<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">ALLSELECTED(&lt;tabla o columna&gt;)</span>
+    <p>Quita los filtros internos de un visual pero respeta los filtros que el usuario eligió en los segmentadores. Ideal para participaciones sobre lo visible.</p>
+    <span class="ejemplo">% sobre lo Visible = DIVIDE([Total Ventas], CALCULATE([Total Ventas], ALLSELECTED('Fact Table'[Category])))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="values valores distintos contexto lista columna">
+    <h3>VALUES<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">VALUES(&lt;columna&gt;)</span>
+    <p>Devuelve una tabla de una columna con los valores distintos presentes en el contexto de filtro actual.</p>
+    <span class="ejemplo">Meses con Ventas = COUNTROWS(VALUES('Dim Calendar'[FY Month]))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Filtro y contexto" data-texto="removefilters quitar eliminar filtros calculate">
+    <h3>REMOVEFILTERS<span class="categoria-etiqueta">Filtro y contexto</span></h3>
+    <span class="sintaxis">REMOVEFILTERS(&lt;tabla o columna&gt;)</span>
+    <p>Quita filtros dentro de un CALCULATE; es la forma moderna y explícita de usar ALL como modificador de filtros.</p>
+    <span class="ejemplo">Ventas sin Filtro de Cadena = CALCULATE([Total Ventas], REMOVEFILTERS('Fact Table'[Chain]))</span>
+  </div>
+
+  <!-- Inteligencia de tiempo -->
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="totalytd acumulado año hasta la fecha ytd year to date">
+    <h3>TOTALYTD<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">TOTALYTD(&lt;expresión&gt;, &lt;fechas&gt; [, &lt;filtro&gt;, &lt;fin de año&gt;])</span>
+    <p>Acumulado desde el 1 de enero hasta la fecha del contexto. Con el cuarto argumento ("06/30") el acumulado es del <strong>año fiscal</strong> que termina el 30 de junio.</p>
+    <span class="ejemplo">Ventas FYTD = TOTALYTD([Total Ventas], 'Dim Calendar'[Date], , "06/30")</span>
+  </div>
+
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="totalqtd acumulado trimestre hasta la fecha qtd">
+    <h3>TOTALQTD<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">TOTALQTD(&lt;expresión&gt;, &lt;fechas&gt; [, &lt;filtro&gt;])</span>
+    <p>Acumulado desde el inicio del trimestre hasta la fecha del contexto.</p>
+    <span class="ejemplo">Ventas QTD = TOTALQTD([Total Ventas], 'Dim Calendar'[Date])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="totalmtd acumulado mes hasta la fecha mtd">
+    <h3>TOTALMTD<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">TOTALMTD(&lt;expresión&gt;, &lt;fechas&gt; [, &lt;filtro&gt;])</span>
+    <p>Acumulado desde el inicio del mes hasta la fecha del contexto.</p>
+    <span class="ejemplo">Ventas MTD = TOTALMTD([Total Ventas], 'Dim Calendar'[Date])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="sameperiodlastyear año anterior mismo periodo comparación yoy">
+    <h3>SAMEPERIODLASTYEAR<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">SAMEPERIODLASTYEAR(&lt;fechas&gt;)</span>
+    <p>Devuelve las fechas del mismo periodo pero del año anterior. Se usa dentro de CALCULATE para comparar contra el año pasado.</p>
+    <span class="ejemplo">Ventas Año Anterior = CALCULATE([Total Ventas], SAMEPERIODLASTYEAR('Dim Calendar'[Date]))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="dateadd desplazar fechas meses años trimestre anterior siguiente">
+    <h3>DATEADD<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">DATEADD(&lt;fechas&gt;, &lt;número de intervalos&gt;, &lt;intervalo&gt;)</span>
+    <p>Desplaza un conjunto de fechas hacia adelante o atrás: meses, trimestres o años (MONTH, QUARTER, YEAR). Con -1 MONTH se obtiene el mes anterior.</p>
+    <span class="ejemplo">Ventas Mes Anterior = CALCULATE([Total Ventas], DATEADD('Dim Calendar'[Date], -1, MONTH))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="datesinperiod ventana periodo últimos meses promedio móvil rolling">
+    <h3>DATESINPERIOD<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">DATESINPERIOD(&lt;fechas&gt;, &lt;fecha inicial&gt;, &lt;número&gt;, &lt;intervalo&gt;)</span>
+    <p>Devuelve las fechas de una ventana continua a partir de una fecha: por ejemplo, los últimos 3 o 6 meses. Es la base de los promedios móviles.</p>
+    <span class="ejemplo">Ventas Últimos 3 Meses = CALCULATE([Total Ventas], DATESINPERIOD('Dim Calendar'[Date], MAX('Dim Calendar'[Date]), -3, MONTH))</span>
+  </div>
+
+  <div class="funcion" data-categoria="Inteligencia de tiempo" data-texto="datesbetween entre fechas rango desde hasta periodo">
+    <h3>DATESBETWEEN<span class="categoria-etiqueta">Inteligencia de tiempo</span></h3>
+    <span class="sintaxis">DATESBETWEEN(&lt;fechas&gt;, &lt;fecha inicial&gt;, &lt;fecha final&gt;)</span>
+    <p>Devuelve las fechas comprendidas entre una fecha inicial y una fecha final, inclusive.</p>
+    <span class="ejemplo">Ventas 2016 = CALCULATE([Total Ventas], DATESBETWEEN('Dim Calendar'[Date], DATE(2016,1,1), DATE(2016,12,31)))</span>
+  </div>
+
+  <!-- Lógica y texto -->
+  <div class="funcion" data-categoria="Lógica y texto" data-texto="if condición verdadero falso lógica">
+    <h3>IF<span class="categoria-etiqueta">Lógica y texto</span></h3>
+    <span class="sintaxis">IF(&lt;condición&gt;, &lt;valor si verdadero&gt;, &lt;valor si falso&gt;)</span>
+    <p>Evalúa una condición y devuelve un valor u otro según el resultado.</p>
+    <span class="ejemplo">Cumple Meta = IF([Total Ventas] &gt;= 1000000, "Sí", "No")</span>
+  </div>
+
+  <div class="funcion" data-categoria="Lógica y texto" data-texto="switch casos clasificación múltiples condiciones true">
+    <h3>SWITCH<span class="categoria-etiqueta">Lógica y texto</span></h3>
+    <span class="sintaxis">SWITCH(&lt;expresión&gt;, &lt;valor1&gt;, &lt;resultado1&gt;, …, &lt;si no coincide&gt;)</span>
+    <p>Compara una expresión contra varios valores y devuelve el resultado del primero que coincida. Con SWITCH(TRUE(), …) sirve para clasificar por rangos sin anidar IF.</p>
+    <span class="ejemplo">Nivel de Ventas = SWITCH(TRUE(), [Total Ventas] &gt;= 5000000, "Alto", [Total Ventas] &gt;= 2000000, "Medio", "Bajo")</span>
+  </div>
+
+  <div class="funcion" data-categoria="Lógica y texto" data-texto="divide división segura porcentaje margen error cero">
+    <h3>DIVIDE<span class="categoria-etiqueta">Lógica y texto</span></h3>
+    <span class="sintaxis">DIVIDE(&lt;numerador&gt;, &lt;denominador&gt; [, &lt;si es cero&gt;])</span>
+    <p>Divide de forma segura: si el denominador es cero devuelve blanco (o el valor alternativo) en lugar de un error. Es la función estándar para porcentajes y márgenes.</p>
+    <span class="ejemplo">Margen % = DIVIDE([Utilidad], [Total Ventas])</span>
+  </div>
+
+  <div class="funcion" data-categoria="Lógica y texto" data-texto="concatenate texto unir dos cadenas">
+    <h3>CONCATENATE<span class="categoria-etiqueta">Lógica y texto</span></h3>
+    <span class="sintaxis">CONCATENATE(&lt;texto1&gt;, &lt;texto2&gt;)</span>
+    <p>Une dos textos en uno solo. Para unir más de dos se usa el operador &amp;.</p>
+    <span class="ejemplo">Etiqueta = CONCATENATE('Fact Table'[Chain], " - ") &amp; 'Fact Table'[Category]</span>
+  </div>
+
+  <div class="funcion" data-categoria="Lógica y texto" data-texto="format formato texto número fecha moneda porcentaje">
+    <h3>FORMAT<span class="categoria-etiqueta">Lógica y texto</span></h3>
+    <span class="sintaxis">FORMAT(&lt;valor&gt;, &lt;cadena de formato&gt;)</span>
+    <p>Convierte un valor a texto con un formato dado: moneda, porcentaje, fechas, etc. El resultado es texto, no un número.</p>
+    <span class="ejemplo">Ventas con Formato = FORMAT([Total Ventas], "$#,##0")</span>
+  </div>
+
+  </div>
+</main>
+<footer>Proyectos de DAX — Diplomado de Power BI · Guía rápida de funciones</footer>
+<script>
+  var buscador = document.getElementById('buscador');
+  var filtro = document.getElementById('filtroCategoria');
+  var tarjetas = Array.prototype.slice.call(document.querySelectorAll('.funcion'));
+  var contador = document.getElementById('contador');
+  function aplicarFiltros(){
+    var texto = buscador.value.toLowerCase().trim();
+    var cat = filtro.value;
+    var visibles = 0;
+    tarjetas.forEach(function(t){
+      var coincideCat = !cat || t.getAttribute('data-categoria') === cat;
+      var contenido = (t.textContent + ' ' + (t.getAttribute('data-texto') || '')).toLowerCase();
+      var coincideTexto = !texto || contenido.indexOf(texto) !== -1;
+      var mostrar = coincideCat && coincideTexto;
+      t.style.display = mostrar ? '' : 'none';
+      if (mostrar) visibles++;
+    });
+    contador.textContent = 'Mostrando ' + visibles + ' de ' + tarjetas.length + ' funciones.';
+  }
+  buscador.addEventListener('input', aplicarFiltros);
+  filtro.addEventListener('change', aplicarFiltros);
+  aplicarFiltros();
+</script>
+</body>
+</html>
