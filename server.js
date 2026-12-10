@@ -30,7 +30,7 @@ function headerHTML(titulo) {
   return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
     '<title>' + esc(titulo) + '</title><link rel="stylesheet" href="/style.css"></head><body>' +
-    '<header><div class="marca">Diplomado — Análisis de datos con Power BI y DAX</div>' +
+    '<header><div class="marca">Diplomado — Análisis de datos con Power BI y DAX - Dr. Victor Cruz</div>' +
     '<nav><a href="/">Inicio</a><a href="/proyecto-a">Proyecto A</a><a href="/proyecto-b">Proyecto B</a>' +
     '<a href="/proyecto-c">Proyecto C</a><a href="/guia">Guía rápida DAX</a></nav></header>';
 }
@@ -105,7 +105,7 @@ function paginaProyecto(clave) {
   return headerHTML(p.nombre + ' — Proyectos de DAX') +
     '<main><h1>' + esc(p.nombre) + '</h1>' +
     '<p>' + esc(p.intro) + '</p>' +
-    '<p>Trabaja sobre la base <strong>Retail Analysis</strong> y crea primero las <a href="/">medidas base</a> con los nombres indicados en la página de inicio. Apóyate en la <a href="/guia">guía rápida de funciones DAX</a>. No olvides la advertencia de la hoja <em>Aug Data</em>: no debe anexarse al modelo.</p>' +
+    '<p>Trabaja sobre la base <strong>Retail Analysis</strong> y crea primero las <a href="/">medidas base</a> con los nombres indicados en la página de inicio. Apóyate en la <a href="/guia">guía rápida de funciones DAX</a>.</p>' +
     '<form method="POST" action="/enviar" enctype="multipart/form-data">' +
     '<input type="hidden" name="proyecto" value="' + clave + '">' +
     '<label for="nombre">Nombre completo del alumno (obligatorio):</label>' +
