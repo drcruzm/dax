@@ -82,6 +82,173 @@ const PROYECTOS = {
   }
 };
 
+// ---------- Soluciones de los proyectos (SOLO el profesor, con contraseña) ----------
+const SOLUCIONES = {
+  A: [
+    { codigo: `Ventas Año Anterior =
+CALCULATE(
+    [Total Ventas],
+    SAMEPERIODLASTYEAR('Dim Calendar'[Date])
+)` },
+    { codigo: `Variación Interanual % =
+DIVIDE(
+    [Total Ventas] - [Ventas Año Anterior],
+    [Ventas Año Anterior]
+)` },
+    { codigo: `Ventas Acumuladas Año =
+TOTALYTD([Total Ventas], 'Dim Calendar'[Date])` },
+    { codigo: `Ventas Acumuladas Trimestre =
+TOTALQTD([Total Ventas], 'Dim Calendar'[Date])` },
+    { codigo: `Promedio Móvil 3 Meses =
+AVERAGEX(
+    DATESINPERIOD('Dim Calendar'[Date], MAX('Dim Calendar'[Date]), -3, MONTH),
+    [Total Ventas]
+)`, nota: 'Como el calendario es mensual (una fila por mes), el promedio se calcula sobre los 3 meses del periodo.' },
+    { codigo: `Ventas Mes Anterior =
+CALCULATE(
+    [Total Ventas],
+    DATEADD('Dim Calendar'[Date], -1, MONTH)
+)
+
+Variación Mensual % =
+DIVIDE(
+    [Total Ventas] - [Ventas Mes Anterior],
+    [Ventas Mes Anterior]
+)` },
+    { codigo: `% Participación Categoría =
+DIVIDE(
+    [Total Ventas],
+    CALCULATE([Total Ventas], ALL('Fact Table'[Category]))
+)` },
+    { codigo: `Ventas Bellings 2017 =
+CALCULATE(
+    [Total Ventas],
+    ALL('Dim Calendar'),
+    DATESBETWEEN('Dim Calendar'[Date], DATE(2017, 1, 1), DATE(2017, 12, 31)),
+    ALL('Fact Table'[Category]),
+    'Fact Table'[Chain] = "Bellings"
+)` }
+  ],
+  B: [
+    { codigo: `Ventas Acumuladas Año Fiscal =
+TOTALYTD([Total Ventas], 'Dim Calendar'[Date], "06-30")`, nota: 'El tercer argumento de TOTALYTD indica que el año fiscal cierra el 30 de junio.' },
+    { codigo: `Utilidad Año Anterior =
+CALCULATE(
+    [Utilidad],
+    SAMEPERIODLASTYEAR('Dim Calendar'[Date])
+)
+
+Variación Interanual Utilidad % =
+DIVIDE(
+    [Utilidad] - [Utilidad Año Anterior],
+    [Utilidad Año Anterior]
+)` },
+    { codigo: `Ranking Categoría por Año =
+RANKX(
+    ALL('Fact Table'[Category]),
+    [Total Ventas]
+)`, nota: 'ALL sobre Category conserva el contexto del año del visual, así el ranking se reinicia en cada año.' },
+    { codigo: `Ventas Últimos 6 Meses =
+CALCULATE(
+    [Total Ventas],
+    DATESINPERIOD('Dim Calendar'[Date], MAX('Dim Calendar'[Date]), -6, MONTH)
+)` },
+    { codigo: `Promedio Mensual de Unidades =
+AVERAGEX(
+    VALUES('Dim Calendar'[Date]),
+    [Total Unidades]
+)`, nota: 'El calendario es mensual: VALUES devuelve los meses del contexto (el año del visual) y se promedia el Total Unidades de cada mes.' },
+    { codigo: `Nivel de Margen =
+SWITCH(
+    TRUE(),
+    [Margen %] >= 0.20, "Alto",
+    [Margen %] >= 0.10, "Medio",
+    "Bajo"
+)` },
+    { codigo: `Diferencia vs Margen Total =
+[Margen %]
+    - CALCULATE([Margen %], ALL('Fact Table'[Chain]))`, nota: '«Margen % Cadena» es la propia medida Margen % evaluada en el contexto de cada cadena del visual; esta diferencia la compara contra el margen general de todas las cadenas.' },
+    { codigo: `Ventas Trimestre Año Anterior =
+CALCULATE(
+    [Total Ventas],
+    SAMEPERIODLASTYEAR('Dim Calendar'[Date])
+)`, nota: 'Es la misma medida de año anterior; en un visual agrupado por FY Qtr, la comparación resulta trimestre contra trimestre.' }
+  ],
+  C: [
+    { codigo: `Ventas FYTD =
+TOTALYTD([Total Ventas], 'Dim Calendar'[Date], "06-30")
+
+Ventas FYTD Año Anterior =
+CALCULATE(
+    [Ventas FYTD],
+    SAMEPERIODLASTYEAR('Dim Calendar'[Date])
+)` },
+    { codigo: `Ventas Acumulado Histórico =
+CALCULATE(
+    [Total Ventas],
+    FILTER(
+        ALL('Dim Calendar'),
+        'Dim Calendar'[Date] <= MAX('Dim Calendar'[Date])
+    )
+)` },
+    { codigo: `Mejor Mes del Año Fiscal =
+VAR VentasPorMes =
+    ADDCOLUMNS(
+        VALUES('Dim Calendar'[FY Month]),
+        "VentasMes", [Total Ventas]
+    )
+VAR MaxVentas = MAXX(VentasPorMes, [VentasMes])
+RETURN
+    MINX(
+        FILTER(VentasPorMes, [VentasMes] = MaxVentas),
+        'Dim Calendar'[FY Month]
+    )` },
+    { codigo: `% Participación Cadena por Año =
+DIVIDE(
+    [Total Ventas],
+    CALCULATE([Total Ventas], ALL('Fact Table'[Chain]))
+)` },
+    { codigo: `Utilidad Mes Anterior =
+CALCULATE(
+    [Utilidad],
+    DATEADD('Dim Calendar'[Date], -1, MONTH)
+)
+
+Variación Mensual Utilidad % =
+DIVIDE(
+    [Utilidad] - [Utilidad Mes Anterior],
+    [Utilidad Mes Anterior]
+)` },
+    { codigo: `Precio Promedio =
+DIVIDE([Total Ventas], [Total Unidades])
+
+Precio Promedio 2017 =
+CALCULATE(
+    [Precio Promedio],
+    FILTER(ALL('Dim Calendar'[Date]), YEAR('Dim Calendar'[Date]) = 2017)
+)
+
+Precio Promedio 2016 =
+CALCULATE(
+    [Precio Promedio],
+    FILTER(ALL('Dim Calendar'[Date]), YEAR('Dim Calendar'[Date]) = 2016)
+)
+
+Diferencia Precio Promedio 2017 vs 2016 =
+[Precio Promedio 2017] - [Precio Promedio 2016]` },
+    { codigo: `Meses con Ventas =
+DISTINCTCOUNT('Fact Table'[Date])`, nota: 'La Fact Table trae fechas mensuales; el conteo distinto de fechas da los meses con registros dentro de cada año fiscal del visual.' },
+    { codigo: `Ventas Último Trimestre =
+VAR UltimaFecha =
+    CALCULATE(MAX('Dim Calendar'[Date]), ALL('Dim Calendar'))
+RETURN
+    CALCULATE(
+        [Total Ventas],
+        DATESINPERIOD('Dim Calendar'[Date], UltimaFecha, -3, MONTH)
+    )`, nota: 'La ventana cubre junio, julio y agosto de 2017, los últimos 3 meses de los datos.' }
+  ]
+};
+
 // ---------- Páginas ----------
 app.get('/guia', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'guia.html'));
@@ -242,6 +409,27 @@ app.get('/descargar/:carpeta/:archivo', soloProfesor, (req, res) => {
     return res.status(404).send('Archivo no encontrado.');
   }
   res.download(ruta);
+});
+
+// ---------- Soluciones (SOLO el profesor, con contraseña) ----------
+app.get('/soluciones', soloProfesor, (req, res) => {
+  let cuerpo = '<main><h1>Soluciones de los proyectos</h1>' +
+    '<p>Página privada del profesor. Soluciones de referencia sobre las medidas base ' +
+    '(Total Ventas, Total Costo, Total Unidades, Utilidad y Margen %); puede haber variantes igualmente válidas.</p>';
+  ['A', 'B', 'C'].forEach(clave => {
+    const p = PROYECTOS[clave];
+    cuerpo += '<h2>' + esc(p.nombre) + '</h2>';
+    p.preguntas.forEach((q, i) => {
+      const s = SOLUCIONES[clave][i];
+      cuerpo += '<section class="pregunta"><h3>Pregunta ' + (i + 1) + '</h3>' +
+        '<p>' + esc(q.texto) + '</p>' +
+        '<pre>' + esc(s.codigo) + '</pre>' +
+        (s.nota ? '<p class="visual">' + esc(s.nota) + '</p>' : '') +
+        '</section>';
+    });
+  });
+  cuerpo += '</main>';
+  res.send(headerHTML('Soluciones — Proyectos de DAX') + cuerpo + FOOTER);
 });
 
 app.listen(PORT, () => {
