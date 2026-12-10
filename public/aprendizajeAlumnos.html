@@ -114,6 +114,22 @@
     <p class="comprobacion"><strong>Resultado para comprobar:</strong> en el total general, $7,420,396.89.</p>
   </section>
 
+  <h2>Paso previo · Crea la tabla Calendario</h2>
+  <p>Las funciones de inteligencia de tiempo necesitan una tabla de fechas continua. Antes del Bloque 4,
+  crea la tabla <strong>Calendario</strong> con este código DAX (en Power BI: Modelado, Nueva tabla).
+  La tabla se genera a partir de las fechas de la hoja 1, es decir, de la tabla <strong>Financial</strong>:</p>
+  <pre><code>Calendario =
+ADDCOLUMNS(
+    CALENDAR(MIN(Financial[Date]), MAX(Financial[Date])),
+    "Año", YEAR([Date]),
+    "Mes", MONTH([Date]),
+    "AñoMes", FORMAT([Date], "YYYY-MM"),
+    "Nombre Mes", FORMAT([Date], "MMMM")
+)</code></pre>
+  <p>Después relaciona <strong>Calendario[Date]</strong> con <strong>Financial[Date]</strong> y marca la
+  tabla Calendario como <strong>tabla de fechas</strong> usando su columna Date. Todas las medidas de
+  inteligencia de tiempo de esta actividad usan Calendario[Date].</p>
+
   <h2>Bloque 4 · Inteligencia de tiempo (las medidas del reporte de clase)</h2>
 
   <section class="pregunta">
